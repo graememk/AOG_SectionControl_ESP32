@@ -344,7 +344,12 @@ void WiFi_STA_connect_network() {//run WiFi_scan_networks first
     case 5: WiFi.begin(Set.ssid5, Set.password5); break;
     }
     //set IP to DHCP on first run. call immediately after begin
-    if (WiFi_STA_connect_call_nr == 0) { WiFi.config(0U, 0U, 0U); Serial.println("enable DHCP for WiFi"); WiFi_STA_connect_call_nr++; }
+    if (WiFi_STA_connect_call_nr == 0) 
+    { 
+       // WiFi.config(0U, 0U, 0U); 
+        Serial.println("enable DHCP for WiFi"); 
+        WiFi_STA_connect_call_nr++; 
+    }
     delay(2);
 }
 
@@ -355,7 +360,8 @@ void WiFi_STA_connect_network() {//run WiFi_scan_networks first
 void WiFi_Start_AP() {
     WiFi.mode(WIFI_AP);   // Accesspoint
     WiFi.softAP(Set.ssid_ap, "");
-    while (!SYSTEM_EVENT_AP_START) // wait until AP has started
+    //while (!SYSTEM_EVENT_AP_START) // wait until AP has started
+    while (!WIFI_EVENT_AP_START)
     {
         delay(100);
         Serial.print(".");

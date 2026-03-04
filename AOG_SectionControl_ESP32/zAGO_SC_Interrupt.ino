@@ -1,5 +1,5 @@
 //
-// these voids are called when an interrupt is triggerd, the Interrups are defined in PIN alignment
+// these voids are called HitchLevelValhen an interrupt is triggerd, the Interrups are defined in PIN alignment
 //ISR
 void pinLeftChangeISR() {
 	static unsigned long pulseStart = 0;

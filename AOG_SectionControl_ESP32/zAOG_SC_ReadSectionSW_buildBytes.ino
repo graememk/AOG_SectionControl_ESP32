@@ -64,8 +64,21 @@ void SectSWRead()
 	if (Set.debugmodeSwitches) Serial.println();
 
 
-	if (Set.SectMainSWType != 0) { MainSWVal = analogRead(Set.SectMainSW_PIN); }
-	if (Set.debugmodeSwitches) { Serial.print("Main Switch value: "); Serial.println(MainSWVal); }
+	if (Set.SectMainSWType != 0) { 
+		if(Set.SectMainSWType == 3){
+			if(Set.ptoRPM > 10)
+			{
+					MainSWVal = 4000; //pto rpm placeholder
+			}
+		}
+		else{
+			MainSWVal = analogRead(Set.SectMainSW_PIN); 
+		}
+	}
+	if (Set.debugmodeSwitches) { 
+		Serial.print("Main Switch value: "); 
+		Serial.println(MainSWVal); 
+	}
 
 	AutoSWVal = digitalRead(Set.SectAutoManSW_PIN);
 	if (Set.debugmodeSwitches) { Serial.print("Auto/Manual switch: "); Serial.println(AutoSWVal); }
@@ -85,7 +98,7 @@ void SectSWRead()
 	//Main ON/OFF	
 		//checking MainSWType an "level" hitch level input to "normal" toggle switch values
 		// 0 = not equiped 1 = (ON)-OFF-(ON) toggle switch or push buttons 2 = connected to hitch level sensor 3 = inverted hitch level sensor
-	if (Set.SectMainSWType == 2)
+	if (Set.SectMainSWType == 2 || Set.SectMainSWType == 4)
 	{
 		//using hitch sensor low value = hitch down = working -> so invert signal
 		if (MainSWVal < Set.HitchLevelVal) { MainSWVal = SWON + 100; }

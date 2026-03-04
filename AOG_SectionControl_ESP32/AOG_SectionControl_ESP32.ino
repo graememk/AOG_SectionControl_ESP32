@@ -20,7 +20,7 @@ char VersionTXT[150] = " - 28. Feb 2024 by MTZ8302<br>PCA9555, AgIO Heartbeat, A
 struct set {
 	//User config: ***********************************************************************************
 
-	uint8_t DataTransVia = 10;		//transfer data via 0 = USB / 7 = WiFi / 10 = Ethernet UDP
+	uint8_t DataTransVia = 7;		//transfer data via 0 = USB / 7 = WiFi / 10 = Ethernet UDP
 	uint8_t aogVersion = 20;		// not used at the moment
 	uint8_t AgIOHeartbeat_answer = 1;//0: don't send (default)
 	uint8_t LEDWiFi_PIN = 2;		// WiFi Status LED 255 = off
@@ -72,12 +72,12 @@ struct set {
 //Example1: motor valve is controled only by Switch not by AOG, no Flowmeter, : RateControl..Equiped = false; RateSW..Equiped = true; RateControlPWM = false;
 //Example2: PWM valve, with flowmeter all controled by AOG:   RateControl..Equiped = true; RateSW..Equiped = true; RateControlPWM = true;	
 	uint8_t RateControlLeftInst = 0;		// 1 if Rate control is there, else: 0
-	uint8_t RateSWLeftInst = 1;				// 1 if Rate control Pressure switch is there, else: 0
-	uint8_t RateSWLeft_PIN = 39;// 34;			// Rate +/- switch (ON)-0-(ON) toggle switch (GND)- 1.75V - (3,3V)
+	uint8_t RateSWLeftInst = 0;				// 1 if Rate control Pressure switch is there, else: 0
+	uint8_t RateSWLeft_PIN = 255;//39;// 34;			// Rate +/- switch (ON)-0-(ON) toggle switch (GND)- 1.75V - (3,3V)
 	uint8_t RateControlPWM = 0;				// 1 if PWM valve, 0 if Motor drive for pressure change		
 
-	uint8_t	FlowDirLeft_PIN = 32;// 23;			// Rate-Control Valve/Motor Direktion
-	uint8_t	FlowPWMLeft_PIN = 33;// 22;			// Rate-Control Valve PWM/Motor ON/OFF
+	uint8_t	FlowDirLeft_PIN = 255;//32;// 23;			// Rate-Control Valve/Motor Direktion
+	uint8_t	FlowPWMLeft_PIN = 255;//33;// 22;			// Rate-Control Valve PWM/Motor ON/OFF
 	uint8_t	FlowEncALeft_PIN = 255;			// Flowmeter left/1
 
 	uint8_t RateControlRightInst = 0;	    // 1 if Rate control is there, else: 0
@@ -87,22 +87,22 @@ struct set {
 	uint8_t	FlowPWMRight_PIN = 255;			// 255  = unused Rate-Control Valve PWM
 	uint8_t	FlowEncARight_PIN = 255;		// Flowmeter right/2 
 
-	uint8_t SectNum = 16;					// number of sections
+	uint8_t SectNum = 1;					// number of sections
 	uint8_t SectRelaysInst = 1;				// relays for SC output are equiped (0=no output, only documentation)
 	uint8_t SectRelaysON = 1;				// relays spray on 1 or 0 (high or low)
 	//Relay_PIN = GPIOs of ESP32 OUT to sections of sprayer, 255 = unused, 100 = pin IO 1 on PCA9555 116 = pin IO 16 on PCA9555
-	uint8_t Relay_PIN[16] = { 100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115 };// { 15, 2, 0, 4, 16, 17, 18, 19, 21, 255, 255, 255, 255, 255, 255, 255 };
+	uint8_t Relay_PIN[16] = { 255, 255, 255,255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 }; //{ 100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115 };// 
 	uint8_t Relais_MainValve_PIN = 0;// 255;		// PIN for Main fluid valve 255 = unused
 	
-	uint8_t SectSWInst = 1;					// 1 if section input switches are equiped, else: 0	
+	uint8_t SectSWInst = 0 ;					// 1 if section input switches are equiped, else: 0	
 	uint8_t SectSWAutoOrOn = 1;				// Section switches spray/auto on 1 = high = used with pullup, 0 = low = pulldown 
 	uint8_t SectSW255Stat = 2;				// not present switches (255) send 0 = auto, 1 = on, 2 = off, (comming soon: 3 = undefined) 
 	//section switches to GPIOs of ESP32, 255 = unused, 100 = pin IO 1 on PCA9555 116 = pin IO 16 on PCA9555
-	uint8_t SectSW_PIN[16] = { 100,101,102,103,255,105,106,107,108,255,110,111,112,113,114,115 };// { 255, 12, 14, 27, 26, 25, 33, 255, 36, 255, 255, 255, 255, 255, 255, 255 };
-	uint8_t	SectMainSWType = 1;				// 0 = not equiped 1 = (ON)-OFF-(ON) toggle switch or push buttons 2 = connected to hitch level sensor 3 = inverted hitch level sensor
+	uint8_t SectSW_PIN[16] = { 255, 255, 255,255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 };// { 100,101,102,103,255,105,106,107,108,255,110,111,112,113,114,115 };// 
+	uint8_t	SectMainSWType = 3;				// 0 = not equiped 1 = (ON)-OFF-(ON) toggle switch or push buttons 2 = connected to hitch level sensor 3 = inverted hitch level sensor 4= PTO Sensor
 	uint16_t	HitchLevelVal = 2000;		// Value for hitch level: switch AOG section control to Auto if lower than... ESP:2000 nano 500
-	uint8_t	SectMainSW_PIN = 35;// 32;			// ESP32 to AOG Main auto toggle switch open=+1,9V=nothing/AOG button GND=OFF +3,3=AOG Auto on	OR connected to hitch level sensor	
-	uint8_t	SectAutoManSW_PIN = 34;// 39;			// Main Auto/Manual switch 39:!!no internal pullup!!
+	uint8_t	SectMainSW_PIN = 255;// 32;			// ESP32 to AOG Main auto toggle switch open=+1,9V=nothing/AOG button GND=OFF +3,3=AOG Auto on	OR connected to hitch level sensor	
+	uint8_t	SectAutoManSW_PIN = 255;// 39;			// Main Auto/Manual switch 39:!!no internal pullup!!
 
 	uint8_t DualFluidSW_PIN = 255;			//not supported at the moment
 	uint8_t OnOffDelayAutoManSW_PIN = 255;	//not supported at the moment
@@ -127,6 +127,8 @@ struct set {
 	bool debugmodeSwitches = false;
 	bool debugmodeDataFromAOG = false;
 	bool debugmodeDataToAOG = false;
+
+	int ptoRPM = 0;
 
 	// END of user config ****************************************************************************
 }; set Set;
@@ -185,6 +187,8 @@ unsigned long timeout, timeout2;
 //      - Manual mode for Rate Control
 //		  - what to do if no WIFI??
 
+//Pulse counter prep
+#define input_pin0 21 // GPIO pin for counter 0 input
 
 //libraries -------------------------------
 #include "EEPROM.h"
@@ -197,6 +201,13 @@ unsigned long timeout, timeout2;
 #include "zAOG_ESP32Ping.h"
 #include "zAOG_ping.h"
 
+#include <esp32_pcnt.h>
+#include <Ticker.h>
+
+PulseCounter pc0;
+Ticker t1;
+portMUX_TYPE pcntMux0 = portMUX_INITIALIZER_UNLOCKED;
+
 WebServer WiFi_Server(80);
 AsyncUDP WiFiUDPFromAOG;
 AsyncUDP WiFiUDPToAOG;
@@ -208,6 +219,8 @@ TaskHandle_t taskHandle_DataFromAOGUSB; bool USBDataTaskRunning = false;
 TaskHandle_t taskHandle_DataFromAOGEth; bool EthDataTaskRunning = false;
 TaskHandle_t taskHandle_WebIO;
 TaskHandle_t taskHandle_LEDBlink;
+
+
 
 
 //values to decide position of section switch
@@ -318,15 +331,50 @@ volatile unsigned long pulseCountRight = 0, pulseDurationRight;
 bool state = false;
 
 
+IRAM_ATTR void OneSecondRev() {
+
+ int ticks = pc0.get_value();
+ //RP second is 6 ticks per second
+ //to convert to rev/sec divide by 6, per minute, divide by 6 mult by 60, same as multiply by 10
+ ticks = ticks *10;
+
+ Set.ptoRPM = ticks;
+
+ Serial.print("RPM is :");
+ Serial.println(ticks);
+ pc0.clear();
+  
+}
+
+
 
 void setup()
-{	delay(100);//wait for power to stabilize
+{	delay(1000);//wait for power to stabilize
 	delay(100);//wait for IO chips to get ready
 	//set up communication
 	Serial.begin(Set.BaudRate);
 	delay(10);
 	delay(50);
 	Serial.println();
+		//pulse counter setup
+
+  
+  pcnt_isr_service_install(0);
+  // setup hardware pulse counters
+  // initialise counter unit 0, channel 0 with signal input GPIO pin and control signal input pin (0 = no control signal input)
+  pc0.initialise(input_pin0,PCNT_PIN_NOT_USED);
+
+  // count up on negative edges, don't count on positive edges 
+  pc0.set_mode(PCNT_COUNT_DIS,PCNT_COUNT_INC,PCNT_MODE_KEEP,PCNT_MODE_KEEP);
+  // set glich filter to ignore pulses less than 1000 x 2.5ns
+  pc0.set_filter_value(1000);
+  // clear and restart the counter
+  pc0.clear();
+  pc0.resume();
+  t1.attach_ms(1000, OneSecondRev);
+
+
+
 	//get EEPROM data
 	restoreEEprom();
 	delay(100);
@@ -402,6 +450,8 @@ void setup()
 			vTaskDelay(250);
 		}
 	}
+
+
 
 }  //end setup
 
